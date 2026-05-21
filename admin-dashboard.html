@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Product Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="container navbar-flex">
+            <h1>📦 Admin Dashboard</h1>
+            <div class="nav-right">
+                <span id="userGreeting">Welcome, Admin!</span>
+                <button onclick="logout()" class="btn btn-danger">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-container">
+            <!-- Add/Edit Product Form -->
+            <section class="form-section">
+                <h2>Kelola Produk</h2>
+                <form id="productForm" onsubmit="handleSubmitProduct(event)">
+                    <div class="form-group">
+                        <label for="productName">Nama Produk:</label>
+                        <input type="text" id="productName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productPrice">Harga Produk:</label>
+                        <input type="number" id="productPrice" required min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productDescription">Deskripsi:</label>
+                        <textarea id="productDescription" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productStock">Stok:</label>
+                        <input type="number" id="productStock" required min="0">
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" id="submitBtn" class="btn btn-primary">Tambah Produk</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+                    </div>
+                </form>
+                <div id="formMessage" class="success-message"></div>
+            </section>
+
+            <!-- Product List -->
+            <section class="products-section">
+                <h2>Daftar Produk</h2>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Cari produk..." onkeyup="filterProducts()">
+                </div>
+
+                <div id="productsContainer" class="products-table-container">
+                    <table id="productsTable" class="products-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Produk</th>
+                                <th>Harga</th>
+                                <th>Stok</th>
+                                <th>Deskripsi</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                        </tbody>
+                    </table>
+                    <p id="noProducts" class="no-data">Belum ada produk. Tambahkan produk baru!</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Project Akhir - Aqilla Firdaus Aulia</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/product.js"></script>
+    <script>
+        // Cek jika user sudah login sebagai admin
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAdminAuth();
+            loadProducts();
+            displayGreeting();
+        });
+    </script>
+</body>
+</html>

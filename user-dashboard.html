@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Product Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="container navbar-flex">
+            <h1>📦 User Dashboard</h1>
+            <div class="nav-right">
+                <span id="userGreeting">Welcome, User!</span>
+                <button onclick="logout()" class="btn btn-danger">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-container">
+            <!-- Product List for User -->
+            <section class="products-section">
+                <h2>Daftar Produk yang Tersedia</h2>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Cari produk..." onkeyup="filterProductsUser()">
+                </div>
+
+                <div id="productsGrid" class="products-grid">
+                    <!-- Products akan ditampilkan di sini -->
+                </div>
+                <p id="noProducts" class="no-data">Tidak ada produk yang tersedia.</p>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Project Akhir - Aqilla Firdaus Aulia</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/product.js"></script>
+    <script>
+        // Cek jika user sudah login sebagai user
+        document.addEventListener('DOMContentLoaded', function() {
+            checkUserAuth();
+            loadProductsForUser();
+            displayGreeting();
+        });
+    </script>
+</body>
+</html>
